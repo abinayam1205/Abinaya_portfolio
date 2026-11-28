@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ABINAYA.DEV — SECTION 01: CINEMATIC HERO & LANDING PAGE
+   Palette:
+   - Main background: #05020D
+   - Secondary background: #0B0715
+   - Primary accent: #A855F7
+   - Lavender: #C084FC
+   - Light accent: #D8B4FE
+   - Main text: #FFFFFF
+   - Secondary text: #B8AEC7
+   ============================================================ */
+
+:root {
+  --bg-main: #05020D;
+  --bg-secondary: #0B0715;
+
+  --accent-primary: #A855F7;
+  --accent-lavender: #C084FC;
+  --accent-light: #D8B4FE;
+
+  --text-main: #FFFFFF;
+  --text-secondary: #B8AEC7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #05020D;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #05020D;
+  color: #FFFFFF;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography tokens */
+.font-heading {
+  font-family: "Syne", sans-serif;
+}
+
+.font-body {
+  font-family: "Manrope", sans-serif;
+}
+
+.font-mono-tag {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05020D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 9999px;
+  border: 2px solid #05020D;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(192, 132, 252, 0.6);
+}
+
+/* Layout container */
+.content-container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .content-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Ambient Purple Glow Utilities */
+.ambient-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Navbar Animated Underline */
+.nav-link-hover {
+  position: relative;
+  display: inline-block;
+  color: #B8AEC7;
+  transition: color 0.25s ease;
+}
+
+.nav-link-hover:hover {
+  color: #FFFFFF;
+}
+
+.nav-link-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #A855F7 0%, #C084FC 100%);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-hover:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Diagonal Light Streaks */
+.diagonal-streak {
+  position: absolute;
+  width: 600px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.4), rgba(216, 180, 254, 0.75), transparent);
+  transform: rotate(-35deg);
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.5));
+  opacity: 0.6;
+}
+
+/* Blur-to-focus name reveal */
+@keyframes blurFocusReveal {
+  0% {
+    opacity: 0;
+    filter: blur(24px);
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-focus {
+  animation: blurFocusReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stats Glass Strip */
+.stats-glass-strip {
+  background: rgba(11, 7, 21, 0.7);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 -12px 45px rgba(192, 132, 252, 0.18), 0 20px 50px rgba(5, 2, 13, 0.75);
+}
+
+.stats-top-glow {
+  background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.45) 20%, rgba(192, 132, 252, 0.85) 50%, rgba(168, 85, 247, 0.45) 80%, transparent 100%);
+}
+
+.stats-cursor-glow {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(192, 132, 252, 0.08) 45%, transparent 72%);
+}
+
+.stats-idle-sweep {
+  background: linear-gradient(105deg, transparent 0%, rgba(216, 180, 254, 0.08) 45%, rgba(192, 132, 252, 0.14) 50%, transparent 100%);
+}
+
+.stats-divider-v {
+  background: linear-gradient(to bottom, transparent 0%, rgba(168, 85, 247, 0.38) 50%, transparent 100%);
+}
+
+.stats-divider-h {
+  background: linear-gradient(to right, transparent 0%, rgba(168, 85, 247, 0.32) 50%, transparent 100%);
+}
+
+.stats-number-glitch {
+  text-shadow: -3px 0 #A855F7, 3px 0 #C084FC;
+}
+
+/* The Digital Skill Space */
+.skill-space-stage {
+  background: radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.12) 0%, rgba(11, 7, 21, 0.55) 55%, rgba(5, 2, 13, 0.35) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+}
+
+.skill-space-panel {
+  background: rgba(11, 7, 21, 0.72);
+  border: 1px solid rgba(168, 85, 247, 0.26);
+}
+
+.skill-space-label {
+  background: rgba(11, 7, 21, 0.8);
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  box-shadow: 0 4px 20px rgba(5, 2, 13, 0.65);
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="nx-bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.25"/>
+      <stop offset="55%" stop-color="#0B0715" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#05020D"/>
+    </radialGradient>
+    <filter id="nx-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#nx-bg)"/>
+  <circle cx="400" cy="225" r="150" stroke="#A855F7" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="400" cy="225" r="105" stroke="#C084FC" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <g stroke="#C084FC" stroke-opacity="0.45" stroke-width="1.8">
+    <line x1="210" y1="120" x2="400" y2="225"/><line x1="590" y1="115" x2="400" y2="225"/>
+    <line x1="185" y1="310" x2="400" y2="225"/><line x1="615" y1="320" x2="400" y2="225"/>
+    <line x1="400" y1="68" x2="400" y2="225"/><line x1="400" y1="382" x2="400" y2="225"/>
+    <line x1="210" y1="120" x2="400" y2="68"/><line x1="590" y1="115" x2="400" y2="68"/>
+  </g>
+  <g filter="url(#nx-glow)">
+    <circle cx="400" cy="225" r="28" fill="#0B0715" stroke="#D8B4FE" stroke-width="3"/>
+    <circle cx="400" cy="225" r="11" fill="#A855F7"/>
+    <circle cx="210" cy="120" r="12" fill="#0B0715" stroke="#A855F7" stroke-width="2.5"/>
+    <circle cx="590" cy="115" r="12" fill="#0B0715" stroke="#C084FC" stroke-width="2.5"/>
+    <circle cx="185" cy="310" r="12" fill="#0B0715" stroke="#C084FC" stroke-width="2.5"/>
+    <circle cx="615" cy="320" r="12" fill="#0B0715" stroke="#A855F7" stroke-width="2.5"/>
+    <circle cx="400" cy="68" r="10" fill="#D8B4FE"/>
+    <circle cx="400" cy="382" r="10" fill="#D8B4FE"/>
+  </g>
+</svg>
