@@ -1,58 +1,74 @@
-export interface SkillRowItem {
+export interface SkillCardItem {
   id: string;
   num: string;
   category: string;
+  description: string;
   skills: string[];
-  level: string;
-  percent: number;
+  accent: "violet" | "lavender";
 }
 
-export const skillRowsData: SkillRowItem[] = [
+export const skillCardsData: SkillCardItem[] = [
   {
-    id: "frontend",
+    id: "programming",
     num: "01",
-    category: "Frontend",
-    skills: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
-    level: "Advanced",
-    percent: 90,
+    category: "Programming",
+    description:
+      "Core systems thinking, object-oriented design, and algorithmic problem solving.",
+    skills: ["C", "C++", "Java", "Python"],
+    accent: "violet",
   },
   {
-    id: "backend",
+    id: "web",
     num: "02",
-    category: "Backend",
-    skills: ["Python", "Flask", "C", "C++", "Java"],
-    level: "Advanced",
-    percent: 88,
+    category: "Web Development",
+    description:
+      "Structured interfaces, responsive styling, and server-side web architecture.",
+    skills: ["HTML", "CSS", "JavaScript", "Flask"],
+    accent: "lavender",
   },
   {
-    id: "databases",
+    id: "database",
     num: "03",
-    category: "Databases",
+    category: "Database",
+    description:
+      "Relational schema design, data integrity, and structured query optimization.",
     skills: ["SQL", "MySQL"],
-    level: "Proficient",
-    percent: 82,
+    accent: "violet",
   },
   {
-    id: "ai-tools",
+    id: "tools",
     num: "04",
-    category: "AI & Tools",
-    skills: ["Power BI", "Tableau", "Excel", "Git", "GitHub", "VS Code"],
-    level: "Proficient",
-    percent: 85,
+    category: "Developer Tools",
+    description:
+      "Version-controlled workflows, collaborative repositories, and modern editing.",
+    skills: ["Git", "GitHub", "VS Code"],
+    accent: "lavender",
+  },
+  {
+    id: "analytics",
+    num: "05",
+    category: "Data Analytics",
+    description:
+      "Transforming raw datasets into clear visual narratives and decision models.",
+    skills: ["Excel", "Power BI", "Tableau"],
+    accent: "violet",
   },
 ];
 
 export const marqueeTools: string[] = [
-  "REACT",
   "PYTHON",
-  "JAVASCRIPT",
-  "FLASK",
   "JAVA",
   "C++",
+  "C",
+  "HTML",
+  "CSS",
+  "JAVASCRIPT",
+  "FLASK",
+  "SQL",
   "MYSQL",
   "POWER BI",
   "TABLEAU",
-  "TAILWIND CSS",
+  "EXCEL",
   "GIT",
   "GITHUB",
   "VS CODE",

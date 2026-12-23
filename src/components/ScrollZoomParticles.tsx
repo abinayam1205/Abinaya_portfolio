@@ -23,19 +23,19 @@ const VERTEX_SHADER = `
   void main() {
     vec3 pos = position;
 
-    // Near particles (closer to z = 10) shift more with mouse parallax
+    // Near particles (closer to z = 10) shift gently with mouse parallax
     float depthFactor = clamp((pos.z + 50.0) / 60.0, 0.0, 1.0);
-    pos.x += uMouse.x * depthFactor * 2.4;
-    pos.y += uMouse.y * depthFactor * 1.6;
+    pos.x += uMouse.x * depthFactor * 1.2;
+    pos.y += uMouse.y * depthFactor * 0.8;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
     float dist = max(1.0, -mvPosition.z);
-    float perspectiveSize = aSize * (280.0 / dist) * uPixelRatio;
+    float perspectiveSize = aSize * (200.0 / dist) * uPixelRatio;
 
-    // Slight size boost during fast scroll/warp
-    gl_PointSize = clamp(perspectiveSize * (1.0 + uWarpStretch * 0.35), 1.5, 160.0);
+    // Subtle size boost during fast scroll/warp
+    gl_PointSize = clamp(perspectiveSize * (1.0 + uWarpStretch * 0.2), 1.0, 80.0);
 
     // Fade in from far end (-50) and fade out as it passes the viewer (z > 4)
     float farFade = smoothstep(-50.0, -38.0, pos.z);
@@ -67,8 +67,8 @@ const FRAGMENT_SHADER = `
     float power = mix(3.4, 1.15, vSoftness);
     float glow = pow(max(0.0, 1.0 - d), power);
 
-    // Hotter core for crisp particles
-    float core = smoothstep(0.45, 0.0, d) * (1.0 - vSoftness * 0.7) * 0.45;
+    // Muted core so darker violet dots stay rich and visible without blowing out
+    float core = smoothstep(0.45, 0.0, d) * (1.0 - vSoftness * 0.7) * 0.22;
     float alpha = (glow + core) * vOpacity;
 
     gl_FragColor = vec4(vColor, alpha);
@@ -86,7 +86,7 @@ export default function ScrollZoomParticles() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 150 : 420;
+    const count = isMobile ? 60 : 160;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
     // Scene, Camera, Renderer
@@ -109,14 +109,14 @@ export default function ScrollZoomParticles() {
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // Palette: Electric Violet (#A855F7), Lavender (#C084FC), Soft Lavender (#D8B4FE), White sparkles
+    // Deeper, darker violet palette so dots are clearly visible without looking bright/white
     const palette = [
+      new THREE.Color("#6B21A8"),
+      new THREE.Color("#7E22CE"),
+      new THREE.Color("#9333EA"),
       new THREE.Color("#A855F7"),
-      new THREE.Color("#A855F7"),
+      new THREE.Color("#581C87"),
       new THREE.Color("#C084FC"),
-      new THREE.Color("#C084FC"),
-      new THREE.Color("#D8B4FE"),
-      new THREE.Color("#FFFFFF"),
     ];
 
     const positions = new Float32Array(count * 3);
@@ -145,28 +145,28 @@ export default function ScrollZoomParticles() {
 
       const roll = Math.random();
       if (roll < 0.08) {
-        // Large, very blurry Lavender background orbs
-        sizes[i] = 4.5 + Math.random() * 4.5;
-        opacities[i] = 0.14 + Math.random() * 0.14;
-        softnesses[i] = 0.95;
-        const orbColor = new THREE.Color("#C084FC");
+        // Soft deep-violet background orbs
+        sizes[i] = 3.2 + Math.random() * 2.8;
+        opacities[i] = 0.16 + Math.random() * 0.12;
+        softnesses[i] = 0.92;
+        const orbColor = new THREE.Color("#7E22CE");
         colors[i3] = orbColor.r;
         colors[i3 + 1] = orbColor.g;
         colors[i3 + 2] = orbColor.b;
       } else if (roll < 0.35) {
-        // Medium soft bokeh dots
-        sizes[i] = 1.6 + Math.random() * 1.8;
-        opacities[i] = 0.32 + Math.random() * 0.32;
-        softnesses[i] = 0.6;
+        // Visible medium deep-violet bokeh dots
+        sizes[i] = 1.4 + Math.random() * 1.4;
+        opacities[i] = 0.35 + Math.random() * 0.25;
+        softnesses[i] = 0.55;
         const c = palette[Math.floor(Math.random() * 5)];
         colors[i3] = c.r;
         colors[i3 + 1] = c.g;
         colors[i3 + 2] = c.b;
       } else {
-        // Small sharp glowing particles & white sparkles
-        sizes[i] = 0.55 + Math.random() * 0.95;
-        opacities[i] = 0.45 + Math.random() * 0.45;
-        softnesses[i] = 0.15;
+        // Crisp visible darker-violet dots
+        sizes[i] = 0.7 + Math.random() * 0.75;
+        opacities[i] = 0.45 + Math.random() * 0.30;
+        softnesses[i] = 0.18;
         const c = palette[Math.floor(Math.random() * palette.length)];
         colors[i3] = c.r;
         colors[i3 + 1] = c.g;
@@ -193,7 +193,7 @@ export default function ScrollZoomParticles() {
       fragmentShader: FRAGMENT_SHADER,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     const points = new THREE.Points(geometry, material);
@@ -232,12 +232,12 @@ export default function ScrollZoomParticles() {
         }
       }
 
-      targetScrollDelta += delta * 0.035 * sectionMultiplier;
+      targetScrollDelta += delta * 0.02 * sectionMultiplier;
     };
 
     const onWarp = () => {
       if (prefersReducedMotion) return;
-      warpBoost = 1.8;
+      warpBoost = 1.0;
     };
 
     const onVisibilityChange = () => {

@@ -6,20 +6,8 @@ interface HeroCompositionProps {
 }
 
 export const HeroComposition: React.FC<HeroCompositionProps> = ({
-  onContactClick,
   onExploreClick,
 }) => {
-  const handleContact = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (onContactClick) {
-      onContactClick();
-    } else {
-      const el = document.getElementById("contact");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      else window.location.href = "mailto:abinaya@abinaya.dev";
-    }
-  };
-
   const handleExplore = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (onExploreClick) {
@@ -388,10 +376,12 @@ export const HeroComposition: React.FC<HeroCompositionProps> = ({
             EXPLORE MY WORK
           </button>
 
-          {/* Secondary: Get In Touch — ghost / outlined */}
-          <button
-            type="button"
-            onClick={handleContact}
+          {/* Secondary: Resume — ghost / outlined */}
+          <a
+            href="/assets/Abinaya_M_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -406,6 +396,7 @@ export const HeroComposition: React.FC<HeroCompositionProps> = ({
               fontWeight: 600,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
+              textDecoration: "none",
               cursor: "pointer",
               transition: "all 0.28s ease",
             }}
@@ -424,12 +415,12 @@ export const HeroComposition: React.FC<HeroCompositionProps> = ({
               t.style.transform = "scale(1)";
             }}
           >
-            <span>GET IN TOUCH</span>
+            <span>RESUME</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A855F7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"/>
               <polyline points="7,7 17,7 17,17"/>
             </svg>
-          </button>
+          </a>
         </div>
       </div>
 
