@@ -44,9 +44,10 @@ export default function App() {
 
       {/* 3. Main Portfolio Sections */}
       <main className="relative z-10">
-        <Hero onContactClick={handleContactClick} />
+        <Hero onContactClick={handleContactClick}>
+          <AboutSection />
+        </Hero>
         <StatsSection />
-        <AboutSection />
         <ProjectsSection />
         <SkillsSection />
         <CertificationsSection />

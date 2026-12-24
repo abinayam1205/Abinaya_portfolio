@@ -68,12 +68,9 @@ export const ContactSection: React.FC = () => {
       <div className="content-container relative z-10 max-w-5xl mx-auto">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 lg:mb-14">
-          <span className="font-mono-tag text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#D8B4FE] mb-3">
-            GET IN TOUCH
-          </span>
           <h2
             className="font-heading font-extrabold uppercase tracking-tight text-[#FFFFFF] leading-none"
-            style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)" }}
+            style={{ fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)" }}
           >
             CONTACT.
           </h2>

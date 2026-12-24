@@ -63,13 +63,16 @@ const SHARDS = [
 interface HeroFullShardsProps {
   onContactClick?: () => void;
   onExploreClick?: () => void;
+  children?: React.ReactNode;
 }
 
 export const HeroFullShards: React.FC<HeroFullShardsProps> = ({
   onContactClick,
   onExploreClick,
+  children,
 }) => {
   const pinWrapRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const shardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const bevelRefs = useRef<(SVGSVGElement | null)[]>([]);
   const hairlineRef = useRef<SVGSVGElement>(null);
@@ -87,6 +90,11 @@ export const HeroFullShards: React.FC<HeroFullShardsProps> = ({
           scrub: 0.35,
           pin: true,
           anticipatePin: 1,
+          onUpdate: (self) => {
+            if (!overlayRef.current) return;
+            overlayRef.current.style.pointerEvents =
+              self.progress > 0.92 ? "none" : "auto";
+          },
         },
       });
 
@@ -95,19 +103,24 @@ export const HeroFullShards: React.FC<HeroFullShardsProps> = ({
         tl.to(promptRef.current, { opacity: 0, y: 12, duration: 0.1 }, 0);
       }
 
-      /* 0 → 15% : hairline cracks intensify then vanish as pieces physically open up */
+      /* 0 → 15% : hairline cracks appear ONLY on scroll, then vanish as shards open */
       if (hairlineRef.current) {
-        tl.to(hairlineRef.current, { opacity: 1, duration: 0.14 }, 0)
-          .to(hairlineRef.current, { opacity: 0, duration: 0.3 }, 0.14);
+        tl.fromTo(
+          hairlineRef.current,
+          { opacity: 0 },
+          { opacity: 0.85, duration: 0.12 },
+          0
+        ).to(hairlineRef.current, { opacity: 0, duration: 0.22 }, 0.14);
       }
 
-      /* 5% → end : neon bevel borders on shard edges appear as cracks widen */
+      /* 5% → 70% : neon bevel borders appear as cracks widen, then fade out completely before About settles */
       bevelRefs.current.forEach((el) => {
         if (!el) return;
-        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.28 }, 0.07);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.22 }, 0.06)
+          .to(el, { opacity: 0, duration: 0.22 }, 0.7);
       });
 
-      /* 5% → end : shards drift apart along independent trajectories */
+      /* 5% → 90% : shards drift apart along independent trajectories */
       SHARDS.forEach((shard, i) => {
         const el = shardRefs.current[i];
         if (!el) return;
@@ -120,11 +133,16 @@ export const HeroFullShards: React.FC<HeroFullShardsProps> = ({
             scale: shard.sc,
             transformOrigin: "center center",
             ease: "power2.inOut",
-            duration: 1.0,
+            duration: 0.85,
           },
           0.05
         );
       });
+
+      /* 72% → 100% : fade entire hero shard overlay out so About is 100% clean with zero cracks */
+      if (overlayRef.current) {
+        tl.to(overlayRef.current, { opacity: 0, duration: 0.28, ease: "power2.out" }, 0.72);
+      }
     }, pinWrapRef);
 
     return () => ctx.revert();
@@ -133,9 +151,18 @@ export const HeroFullShards: React.FC<HeroFullShardsProps> = ({
   return (
     <div
       ref={pinWrapRef}
-      className="relative w-full overflow-hidden"
-      style={{ height: "100vh" }}
+      className="relative w-full min-h-screen overflow-hidden"
     >
+      {/* About section rendered directly behind the shattering Hero shards */}
+      <div className="relative z-10 w-full min-h-screen">
+        {children}
+      </div>
+
+      {/* Hero Shards Overlay */}
+      <div
+        ref={overlayRef}
+        className="absolute inset-0 z-20 w-full h-screen overflow-hidden"
+      >
       {/* =====================================================================
           7 GEOMETRIC SHARDS — each clips an identical copy of HeroComposition
           ===================================================================== */}
@@ -189,16 +216,15 @@ export const HeroFullShards: React.FC<HeroFullShardsProps> = ({
       ))}
 
       {/* =====================================================================
-          INITIAL STATE: Exactly 3 hairline glass-crack lines — matches reference.
-          Radiate from one convergence node (~58%, 47%).
-          Barely noticeable at rest. Brightens briefly on scroll, then vanishes.
+          INITIAL STATE: Hidden at rest (opacity: 0) — no cracks before scrolling.
+          Flashes briefly on scroll, then vanishes as shards separate.
           ===================================================================== */}
       <svg
         ref={hairlineRef}
         className="absolute inset-0 w-full h-full pointer-events-none select-none"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        style={{ zIndex: 50, opacity: 0.48 }}
+        style={{ zIndex: 50, opacity: 0 }}
       >
         <defs>
           <linearGradient id="crack-g" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -247,6 +273,7 @@ export const HeroFullShards: React.FC<HeroFullShardsProps> = ({
         <div className="w-5 h-8 rounded-full border border-[#A855F7]/45 flex items-start justify-center p-1 bg-[#05020D]/55 backdrop-blur-sm">
           <span className="w-1.5 h-2 rounded-full bg-[#A855F7] shadow-[0_0_8px_#A855F7] animate-bounce" />
         </div>
+      </div>
       </div>
     </div>
   );

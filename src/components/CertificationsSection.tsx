@@ -156,14 +156,10 @@ export const CertificationsSection: React.FC = () => {
           ref={headerRef}
           className="flex flex-col items-center text-center mb-12 lg:mb-14"
         >
-          <span className="font-mono-tag text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#D8B4FE] mb-3">
-            VERIFIED CREDENTIALS
-          </span>
-
           <div className="relative inline-flex items-center justify-center">
             <h2
               className="font-heading font-extrabold uppercase tracking-tight text-[#FFFFFF] leading-none"
-              style={{ fontSize: "clamp(2.1rem, 5vw, 3.8rem)" }}
+              style={{ fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)" }}
             >
               CERTIFICATIONS.
             </h2>
@@ -172,7 +168,7 @@ export const CertificationsSection: React.FC = () => {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex items-center justify-center font-heading font-extrabold uppercase tracking-tight leading-none text-[#A855F7] opacity-0"
               style={{
-                fontSize: "clamp(2.1rem, 5vw, 3.8rem)",
+                fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)",
                 textShadow: "-3px 0 #D8B4FE, 3px 0 #C084FC",
               }}
             >

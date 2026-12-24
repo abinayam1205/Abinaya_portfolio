@@ -103,129 +103,15 @@ export const AboutSection: React.FC = () => {
         });
       }
 
-      // 4. Bio card slides in from right + text lines stagger + pills pop in
-      if (bioCardRef.current) {
-        gsap.fromTo(
-          bioCardRef.current,
-          { x: 48, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: bioCardRef.current,
-              start: "top 82%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      const lines = bioLinesRef.current.filter(Boolean);
-      if (lines.length) {
-        gsap.fromTo(
-          lines,
-          { y: 18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: bioCardRef.current,
-              start: "top 80%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      const pills = pillRefs.current.filter(Boolean);
-      if (pills.length) {
-        gsap.fromTo(
-          pills,
-          { scale: 0.72, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 0.45,
-            stagger: 0.055,
-            ease: "back.out(1.7)",
-            scrollTrigger: {
-              trigger: bioCardRef.current,
-              start: "top 75%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      // 5. Portrait frame drops in from above with bounce, then starts idle swing
-      if (portraitDropRef.current && portraitPivotRef.current) {
-        gsap.fromTo(
-          portraitDropRef.current,
-          { y: -70, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.05,
-            ease: "bounce.out",
-            scrollTrigger: {
-              trigger: portraitDropRef.current,
-              start: "top 82%",
-              once: true,
-            },
-            onComplete: () => {
-              if (!portraitPivotRef.current) return;
-              gsap.set(portraitPivotRef.current, { rotation: -swingAngle });
-              idleSwingTween.current = gsap.to(portraitPivotRef.current, {
-                rotation: swingAngle,
-                duration: 2.8,
-                ease: "sine.inOut",
-                repeat: -1,
-                yoyo: true,
-              });
-            },
-          }
-        );
-      }
-
-      // 6. Scroll velocity tilt on hanging portrait (reduced on mobile)
-      if (!isMobile && portraitPivotRef.current) {
-        ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          onUpdate: (self) => {
-            if (!portraitPivotRef.current) return;
-            const velocity = gsap.utils.clamp(-8, 8, self.getVelocity() / 280);
-            gsap.to(portraitPivotRef.current, {
-              rotation: velocity,
-              duration: 0.45,
-              ease: "power2.out",
-              overwrite: "auto",
-              onComplete: () => {
-                idleSwingTween.current?.restart(true);
-              },
-            });
-          },
-        });
-      }
-
-      // 7. Smooth exit transition when leaving the section
-      if (contentWrapRef.current) {
-        gsap.to(contentWrapRef.current, {
-          scale: 0.96,
-          opacity: 0.2,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "bottom 75%",
-            end: "bottom top",
-            scrub: true,
-          },
+      // 4. Portrait idle swing (runs immediately so it's alive behind the Hero shatter)
+      if (portraitPivotRef.current) {
+        gsap.set(portraitPivotRef.current, { rotation: -swingAngle });
+        idleSwingTween.current = gsap.to(portraitPivotRef.current, {
+          rotation: swingAngle,
+          duration: 2.8,
+          ease: "sine.inOut",
+          repeat: -1,
+          yoyo: true,
         });
       }
     }, sectionRef);
@@ -281,7 +167,7 @@ export const AboutSection: React.FC = () => {
       ref={sectionRef}
       id="about"
       aria-label="About Me"
-      className="relative min-h-screen w-full bg-transparent pt-20 pb-10 lg:pt-20 lg:pb-12 overflow-hidden flex flex-col justify-center"
+      className="relative min-h-screen w-full bg-transparent pt-16 pb-6 lg:pt-16 lg:pb-8 overflow-hidden flex flex-col justify-center"
     >
       {/* Parallax Lavender / Electric Violet Ambient Glow */}
       <div
@@ -301,16 +187,12 @@ export const AboutSection: React.FC = () => {
         {/* Centered Header */}
         <div
           ref={titleWrapRef}
-          className="flex flex-col items-center text-center mb-6 lg:mb-7"
+          className="flex flex-col items-center text-center mb-4 lg:mb-5"
         >
-          <span className="font-mono-tag text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#D8B4FE] mb-2">
-            {aboutData.label}
-          </span>
-
           <div className="relative inline-flex items-center justify-center">
             <h2
               className="font-heading font-extrabold uppercase tracking-tight text-[#FFFFFF] leading-none flex items-center gap-3 sm:gap-5"
-              style={{ fontSize: "clamp(2.2rem, 4.8vw, 3.75rem)" }}
+              style={{ fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)" }}
             >
               <span ref={titleLeftRef} className="inline-block">
                 {aboutData.titleLeft}
@@ -329,7 +211,7 @@ export const AboutSection: React.FC = () => {
               <span
                 className="font-heading font-extrabold uppercase tracking-tight leading-none text-[#A855F7]"
                 style={{
-                  fontSize: "clamp(2.2rem, 4.8vw, 3.75rem)",
+                  fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)",
                   textShadow: "-3px 0 #D8B4FE, 3px 0 #C084FC",
                 }}
               >
@@ -341,7 +223,7 @@ export const AboutSection: React.FC = () => {
           {/* Short Electric Violet Underline */}
           <div
             aria-hidden="true"
-            className="mt-3 h-[3px] w-16 rounded-full bg-[#A855F7] shadow-[0_0_16px_rgba(168,85,247,0.75)]"
+            className="mt-2.5 h-[3px] w-14 rounded-full bg-[#A855F7] shadow-[0_0_16px_rgba(168,85,247,0.75)]"
           />
         </div>
 
@@ -353,7 +235,7 @@ export const AboutSection: React.FC = () => {
               ref={portraitDropRef}
               onMouseMove={handlePortraitMouseMove}
               onMouseLeave={handlePortraitMouseLeave}
-              className="relative w-full max-w-[260px] sm:max-w-[290px] lg:max-w-[300px] pt-7 lg:h-full flex flex-col"
+              className="relative w-full max-w-[240px] sm:max-w-[260px] lg:max-w-[270px] pt-6 lg:h-full flex flex-col"
             >
               {/* Top Wall Pin */}
               <div
@@ -448,88 +330,87 @@ export const AboutSection: React.FC = () => {
 
             <div
               ref={bioCardRef}
-              className="relative w-full h-full flex flex-col justify-between rounded-3xl bg-[#0B0715]/70 border border-[#A855F7]/25 backdrop-blur-xl p-6 sm:p-7 lg:p-8 shadow-[0_0_40px_rgba(192,132,252,0.12)] hover:shadow-[0_0_60px_rgba(192,132,252,0.28)] hover:border-[#A855F7]/45 transition-all duration-500"
+              className="relative w-full h-full flex flex-col justify-between gap-3 rounded-3xl bg-[#0B0715]/90 border border-[#A855F7]/35 backdrop-blur-xl p-5 sm:p-6 shadow-[0_0_40px_rgba(192,132,252,0.14)] hover:shadow-[0_0_60px_rgba(168,85,247,0.26)] hover:border-[#C084FC]/55 transition-all duration-500"
             >
-              {/* Intro Paragraph */}
-              <p
+              {/* 1. INTRODUCTION */}
+              <div
                 ref={(el) => {
                   bioLinesRef.current[0] = el;
                 }}
-                className="font-body text-base sm:text-lg text-[#FFFFFF] leading-relaxed font-medium mb-3.5"
               >
-                {aboutData.introParts.map((part, i) =>
-                  part.highlight ? (
-                    <span
-                      key={i}
-                      className="text-[#D8B4FE] font-semibold"
-                    >
-                      {part.text}
-                    </span>
-                  ) : (
-                    <React.Fragment key={i}>{part.text}</React.Fragment>
-                  )
-                )}
-              </p>
+                <h3 className="font-heading font-semibold text-lg sm:text-xl text-[#FFFFFF] tracking-tight mb-1.5">
+                  A little about{" "}
+                  <span className="text-[#C084FC]">who I am.</span>
+                </h3>
+                <p className="font-body text-xs sm:text-[13.5px] text-[#FFFFFF]/80 leading-relaxed">
+                  I&apos;m{" "}
+                  <span className="text-[#FFFFFF] font-medium">Abinaya M</span>,
+                  a{" "}
+                  <span className="text-[#D8B4FE] font-medium">
+                    Computer Science Engineering
+                  </span>{" "}
+                  student at Dr. T. Thimmaiah Institute of Technology. I&apos;m
+                  passionate about technology, software development and
+                  problem-solving. I enjoy transforming ideas into practical
+                  applications and exploring how technology can simplify
+                  everyday tasks.
+                </p>
+              </div>
 
-              {/* Secondary Paragraph */}
-              <p
+              <div
+                aria-hidden="true"
+                className="h-px w-full bg-gradient-to-r from-[#A855F7]/40 via-[#C084FC]/20 to-transparent"
+              />
+
+              {/* 2. MY JOURNEY */}
+              <div
                 ref={(el) => {
                   bioLinesRef.current[1] = el;
                 }}
-                className="font-body text-sm text-[#FFFFFF]/75 leading-relaxed mb-5"
               >
-                {aboutData.secondaryBio}
-              </p>
+                <h4 className="font-mono-tag text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A855F7] mb-1">
+                  MY JOURNEY
+                </h4>
+                <p className="font-body text-xs sm:text-[13px] text-[#FFFFFF]/75 leading-relaxed">
+                  Through academic and personal projects, I&apos;ve been
+                  developing my knowledge of programming, web development and
+                  database management. I believe in learning by building,
+                  experimenting and continuously improving my skills.
+                </p>
+              </div>
 
-              {/* TECHNOLOGIES */}
+              <div
+                aria-hidden="true"
+                className="h-px w-full bg-gradient-to-r from-[#A855F7]/40 via-[#C084FC]/20 to-transparent"
+              />
+
+              {/* 3. WHAT DEFINES ME */}
               <div
                 ref={(el) => {
                   bioLinesRef.current[2] = el;
                 }}
-                className="mb-5"
               >
-                <h3 className="font-mono-tag text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A855F7] mb-2.5">
-                  TECHNOLOGIES
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {aboutData.technologies.map((tech) => {
+                <h4 className="font-mono-tag text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A855F7] mb-2">
+                  WHAT DEFINES ME
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Quick Learner",
+                    "Problem Solver",
+                    "Curious Mind",
+                    "Consistent",
+                    "Creative Thinker",
+                  ].map((trait) => {
                     const idx = pillIndex++;
                     return (
                       <span
-                        key={tech}
+                        key={trait}
                         ref={(el) => {
                           pillRefs.current[idx] = el;
                         }}
-                        className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#05020D] border border-[#A855F7]/50 text-[#FFFFFF] font-body font-bold text-xs tracking-wide hover:bg-[#A855F7] hover:border-[#A855F7] hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(168,85,247,0.45)] transition-all duration-200 cursor-default"
+                        className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#05020D]/85 border border-[#A855F7]/30 text-[#D8B4FE] font-body font-medium text-[11px] tracking-wide hover:border-[#C084FC] hover:text-[#FFFFFF] hover:bg-[#A855F7]/20 hover:-translate-y-0.5 hover:shadow-[0_0_16px_rgba(168,85,247,0.35)] transition-all duration-200 cursor-default"
                       >
-                        {tech}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* AREAS OF FOCUS */}
-              <div
-                ref={(el) => {
-                  bioLinesRef.current[3] = el;
-                }}
-              >
-                <h3 className="font-mono-tag text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A855F7] mb-2.5">
-                  AREAS OF FOCUS
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {aboutData.areasOfFocus.map((area) => {
-                    const idx = pillIndex++;
-                    return (
-                      <span
-                        key={area}
-                        ref={(el) => {
-                          pillRefs.current[idx] = el;
-                        }}
-                        className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#A855F7]/12 border border-[#A855F7]/25 text-[#D8B4FE] font-body font-medium text-xs tracking-wide hover:bg-[#A855F7]/25 hover:border-[#C084FC]/50 hover:-translate-y-0.5 transition-all duration-200 cursor-default"
-                      >
-                        {area}
+                        {trait}
                       </span>
                     );
                   })}

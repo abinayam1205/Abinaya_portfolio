@@ -272,14 +272,10 @@ export const ProjectsSection: React.FC = () => {
           ref={headerRef}
           className="relative z-40 flex flex-col items-center text-center px-4 mb-4 shrink-0"
         >
-          <span className="font-mono-tag text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#D8B4FE] mb-1.5">
-            FEATURED WORKS
-          </span>
-
           <div className="relative inline-flex items-center justify-center">
             <h2
               className="font-heading font-extrabold uppercase tracking-tight text-[#FFFFFF] leading-none flex"
-              style={{ fontSize: "clamp(2rem, 4.2vw, 3.4rem)" }}
+              style={{ fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)" }}
             >
               {titleLetters.map((char, idx) => (
                 <span
@@ -302,7 +298,7 @@ export const ProjectsSection: React.FC = () => {
               <span
                 className="font-heading font-extrabold uppercase tracking-tight leading-none text-[#A855F7]"
                 style={{
-                  fontSize: "clamp(2rem, 4.2vw, 3.4rem)",
+                  fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)",
                   textShadow: "-3px 0 #D8B4FE, 3px 0 #C084FC",
                 }}
               >

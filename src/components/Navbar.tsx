@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
-  { id: "contact", label: "Contact" },
 ];
 
 interface NavbarProps {
@@ -46,6 +45,14 @@ export default function Navbar({ onContactClick }: NavbarProps) {
     setMobileMenuOpen(false);
     setActiveId(id);
     window.dispatchEvent(new CustomEvent("portfolio:warp"));
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (id === "about") {
+      window.scrollTo({ top: 480, behavior: "smooth" });
+      return;
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -61,24 +68,22 @@ export default function Navbar({ onContactClick }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? "py-3 bg-[#05020D]/80 backdrop-blur-xl border-b border-[#A855F7]/20 shadow-[0_4px_30px_rgba(5,2,13,0.85)]"
-          : "py-4 bg-[#05020D]/30 backdrop-blur-md"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled
+        ? "py-3 bg-[#05020D]/80 backdrop-blur-xl border-b border-[#A855F7]/20 shadow-[0_4px_30px_rgba(5,2,13,0.85)]"
+        : "py-4 bg-[#05020D]/30 backdrop-blur-md"
+        }`}
     >
       <div className="content-container flex items-center justify-between gap-4">
-        {/* Left: AM Logo */}
+        {/* Left: Abinaya Brand */}
         <button
           type="button"
           onClick={() => handleLinkClick("home")}
           className="group flex items-center gap-2 focus:outline-none cursor-pointer"
-          aria-label="Abinaya M - Home"
+          aria-label="Abinaya - Home"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#0B0715] border border-[#A855F7]/40 flex items-center justify-center text-[#FFFFFF] font-heading font-extrabold text-sm tracking-wider shadow-[0_0_16px_rgba(168,85,247,0.3)] group-hover:border-[#C084FC] group-hover:shadow-[0_0_24px_rgba(192,132,252,0.55)] transition-all">
-            <span>A</span>
-            <span className="text-[#A855F7]">M</span>
-          </div>
+          <span className="font-heading font-extrabold text-base sm:text-lg tracking-wide text-[#FFFFFF] group-hover:text-[#D8B4FE] transition-colors">
+            Abinaya<span className="text-[#A855F7]">.</span>
+          </span>
         </button>
 
         {/* Center: Smooth-Scroll Navigation Links */}
@@ -93,18 +98,16 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                 key={link.id}
                 type="button"
                 onClick={() => handleLinkClick(link.id)}
-                className={`relative text-[11px] font-semibold tracking-[0.18em] uppercase transition-colors duration-200 cursor-pointer py-1 ${
-                  isActive
-                    ? "text-[#D8B4FE]"
-                    : "text-[#FFFFFF]/75 hover:text-[#FFFFFF]"
-                }`}
+                className={`relative text-[11px] font-semibold tracking-[0.18em] uppercase transition-colors duration-200 cursor-pointer py-1 ${isActive
+                  ? "text-[#D8B4FE]"
+                  : "text-[#FFFFFF]/75 hover:text-[#FFFFFF]"
+                  }`}
               >
                 {link.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#A855F7] shadow-[0_0_10px_#A855F7] transition-all duration-300 ${
-                    isActive ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"
-                  }`}
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#A855F7] shadow-[0_0_10px_#A855F7] transition-all duration-300 ${isActive ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"
+                    }`}
                 />
               </button>
             );
@@ -142,11 +145,10 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                 key={link.id}
                 type="button"
                 onClick={() => handleLinkClick(link.id)}
-                className={`text-left text-xs font-semibold tracking-[0.2em] uppercase py-1.5 transition-colors cursor-pointer ${
-                  isActive
-                    ? "text-[#D8B4FE]"
-                    : "text-[#FFFFFF]/80 hover:text-[#A855F7]"
-                }`}
+                className={`text-left text-xs font-semibold tracking-[0.2em] uppercase py-1.5 transition-colors cursor-pointer ${isActive
+                  ? "text-[#D8B4FE]"
+                  : "text-[#FFFFFF]/80 hover:text-[#A855F7]"
+                  }`}
               >
                 {link.label}
               </button>
